@@ -35,6 +35,42 @@ nav {
 .nav-cta { background: var(--black) !important; color: var(--white) !important; padding: 8px 20px; border-radius: 2px; font-size: 13px !important; font-weight: 500 !important; letter-spacing: 0.05em; transition: background 0.2s; }
 .nav-cta:hover { background: var(--gold) !important; }
 
+.nav-hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 36px; height: 36px;
+  background: none; border: none;
+  cursor: pointer; padding: 4px;
+}
+.nav-hamburger span {
+  display: block; width: 22px; height: 2px;
+  background: var(--black); border-radius: 2px;
+  transition: all 0.3s ease;
+  transform-origin: center;
+}
+.nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-hamburger.open span:nth-child(2) { opacity: 0; }
+.nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+.nav-mobile-menu {
+  display: none;
+  position: fixed;
+  top: 64px; left: 0; right: 0;
+  background: rgba(255,255,255,0.98);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--gray-200);
+  padding: 1rem 5% 2rem;
+  z-index: 99;
+  flex-direction: column;
+}
+.nav-mobile-menu.open { display: flex; }
+.nav-mobile-menu li { list-style: none; border-bottom: 1px solid var(--gray-200); }
+.nav-mobile-menu li:last-child { border-bottom: none; margin-top: 1rem; }
+.nav-mobile-menu a { display: block; padding: 1rem 0; font-size: 16px; color: var(--gray-600); text-decoration: none; }
+.nav-mobile-menu .nav-cta { display: block; text-align: center; padding: 14px 20px !important; font-size: 14px !important; }
+
 .hero {
   min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr;
   align-items: center; padding: 100px 5% 60px; gap: 5rem;
@@ -196,12 +232,6 @@ footer {
 .wa-float:hover { transform: scale(1.08); }
 .wa-float svg { width: 26px; height: 26px; fill: white; }
 
-/* Previne overflow horizontal global */
-html, body {
-  overflow-x: hidden;
-  max-width: 100%;
-}
-
 @media (max-width: 768px) {
   footer {
     flex-direction: column;
@@ -215,103 +245,27 @@ html, body {
   .footer-copy { font-size: 11px; }
 }
 @media (max-width: 900px) {
-  /* Impede qualquer seção de vazar para fora da tela */
-  section, nav, footer, .hero, .section-problem,
-  .section-sobre, .section-metodo, .section-resultados,
-  .section-depoimentos, .section-360, .section-faq,
-  .section-cta {
-    max-width: 100%;
-    overflow-x: hidden;
-  }
-
-  .hero {
-    grid-template-columns: 1fr;
-    padding-top: 80px;
-    padding-left: 5%;
-    padding-right: 5%;
-    gap: 2.5rem;
-    text-align: center;
-  }
+  .hero { grid-template-columns: 1fr; padding-top: 80px; gap: 2.5rem; }
   .hero::after { display: none; }
-  .hero-btns { justify-content: center; }
-  .hero-trust { align-items: center; }
-  .hero-stats { justify-content: center; }
-  .hero-visual { justify-content: center; }
-  .hero-visual img { max-width: 100%; }
-
-  .section-sobre {
-    grid-template-columns: 1fr;
-    gap: 3rem;
-    padding-left: 5%;
-    padding-right: 5%;
-  }
-  .sobre-img-wrapper::before { display: none; }
-  .sobre-img-wrapper img { width: 100%; max-width: 100%; }
-
+  .section-sobre { grid-template-columns: 1fr; gap: 3rem; }
   .metodo-grid { grid-template-columns: 1fr 1fr; }
-
   .depo-grid { grid-template-columns: 1fr; }
-
-  .section-360 {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-    padding-left: 5%;
-    padding-right: 5%;
-  }
+  .section-360 { grid-template-columns: 1fr; gap: 2rem; text-align: center; }
+  .tour-list { text-align: left; }
   .tour-visual img { max-height: 340px; object-fit: cover; }
-
   .problem-grid { grid-template-columns: 1fr; }
-
   .nav-links { display: none; }
+  .nav-hamburger { display: flex; }
   .logo-item img { height: 54px; }
-
-  /* Centraliza conteúdo de seções com text-align */
-  .section-problem { padding-left: 5%; padding-right: 5%; }
-  .section-metodo { padding-left: 5%; padding-right: 5%; }
-  .section-depoimentos { padding-left: 5%; padding-right: 5%; }
-  .section-faq { padding-left: 5%; padding-right: 5%; }
-  .section-cta { padding-left: 5%; padding-right: 5%; }
-  .section-resultados { padding-left: 5%; padding-right: 5%; }
 }
 @media (max-width: 600px) {
   .metodo-grid { grid-template-columns: 1fr; }
-  .hero-stats {
-    flex-direction: column;
-    gap: 1.25rem;
-    align-items: center;
-  }
-  .hero-visual img { max-height: 320px; max-width: 100%; }
-
-  /* Textos não vazam da tela */
-  h1, h2, h3, h4, p {
-    word-break: break-word;
-    overflow-wrap: break-word;
-  }
-
-  /* Botões empilham corretamente */
-  .hero-btns, .cta-btns {
-    flex-direction: column;
-    align-items: center;
-    width: 100%;
-  }
-  .btn-primary, .btn-outline {
-    width: 100%;
-    text-align: center;
-    box-sizing: border-box;
-  }
-
-  /* Stats da hero centralizados */
-  .stat-block { text-align: center; }
-
-  /* Seção sobre centralizada */
-  .sobre-content { text-align: center; }
-  .sobre-creds { align-items: flex-start; }
-
-  /* Cards de depoimento com padding menor */
-  .depo-card { padding: 1.25rem; }
-
-  /* FAQ legível */
-  .faq-list { padding: 0 0.5rem; }
+  .hero-stats { flex-direction: column; gap: 1.25rem; }
+  .hero-visual img { max-height: 320px; }
+  .section-cta { padding-left: 5%; padding-right: 5%; }
+  .cta-btns { flex-direction: column; align-items: center; }
+  .cta-btns .btn-primary,
+  .cta-btns .btn-outline { width: 100%; text-align: center; box-sizing: border-box; }
 }
 
 .feedback-card img {
@@ -334,7 +288,18 @@ html, body {
     <li><a href="#experiencia">360°</a></li>
     <li><a href="#contato" class="nav-cta">Falar com a Camila</a></li>
   </ul>
+  <button class="nav-hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
 </nav>
+
+<ul class="nav-mobile-menu" id="mobileMenu">
+  <li><a href="#sobre" onclick="closeMenu()">Sobre</a></li>
+  <li><a href="#metodo" onclick="closeMenu()">Método</a></li>
+  <li><a href="#depoimentos" onclick="closeMenu()">Resultados</a></li>
+  <li><a href="#experiencia" onclick="closeMenu()">360°</a></li>
+  <li><a href="#contato" class="nav-cta" onclick="closeMenu()">Falar com a Camila</a></li>
+</ul>
 
 <section class="hero" id="top">
   <div class="hero-content">
@@ -587,6 +552,19 @@ document.querySelectorAll('.faq-q').forEach(q => {
     if (!wasOpen) item.classList.add('open');
   });
 });
+</script>
+
+<script>
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+hamburger.addEventListener('click', function() {
+  hamburger.classList.toggle('open');
+  mobileMenu.classList.toggle('open');
+});
+function closeMenu() {
+  hamburger.classList.remove('open');
+  mobileMenu.classList.remove('open');
+}
 </script>
 </body>
 </html>
