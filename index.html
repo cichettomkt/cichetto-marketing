@@ -196,6 +196,12 @@ footer {
 .wa-float:hover { transform: scale(1.08); }
 .wa-float svg { width: 26px; height: 26px; fill: white; }
 
+/* Previne overflow horizontal global */
+html, body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
 @media (max-width: 768px) {
   footer {
     flex-direction: column;
@@ -209,21 +215,103 @@ footer {
   .footer-copy { font-size: 11px; }
 }
 @media (max-width: 900px) {
-  .hero { grid-template-columns: 1fr; padding-top: 80px; gap: 2.5rem; }
+  /* Impede qualquer seção de vazar para fora da tela */
+  section, nav, footer, .hero, .section-problem,
+  .section-sobre, .section-metodo, .section-resultados,
+  .section-depoimentos, .section-360, .section-faq,
+  .section-cta {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    padding-top: 80px;
+    padding-left: 5%;
+    padding-right: 5%;
+    gap: 2.5rem;
+    text-align: center;
+  }
   .hero::after { display: none; }
-  .section-sobre { grid-template-columns: 1fr; gap: 3rem; }
+  .hero-btns { justify-content: center; }
+  .hero-trust { align-items: center; }
+  .hero-stats { justify-content: center; }
+  .hero-visual { justify-content: center; }
+  .hero-visual img { max-width: 100%; }
+
+  .section-sobre {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    padding-left: 5%;
+    padding-right: 5%;
+  }
+  .sobre-img-wrapper::before { display: none; }
+  .sobre-img-wrapper img { width: 100%; max-width: 100%; }
+
   .metodo-grid { grid-template-columns: 1fr 1fr; }
+
   .depo-grid { grid-template-columns: 1fr; }
-  .section-360 { grid-template-columns: 1fr; gap: 2rem; }
+
+  .section-360 {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding-left: 5%;
+    padding-right: 5%;
+  }
   .tour-visual img { max-height: 340px; object-fit: cover; }
+
   .problem-grid { grid-template-columns: 1fr; }
+
   .nav-links { display: none; }
   .logo-item img { height: 54px; }
+
+  /* Centraliza conteúdo de seções com text-align */
+  .section-problem { padding-left: 5%; padding-right: 5%; }
+  .section-metodo { padding-left: 5%; padding-right: 5%; }
+  .section-depoimentos { padding-left: 5%; padding-right: 5%; }
+  .section-faq { padding-left: 5%; padding-right: 5%; }
+  .section-cta { padding-left: 5%; padding-right: 5%; }
+  .section-resultados { padding-left: 5%; padding-right: 5%; }
 }
 @media (max-width: 600px) {
   .metodo-grid { grid-template-columns: 1fr; }
-  .hero-stats { flex-direction: column; gap: 1.25rem; }
-  .hero-visual img { max-height: 320px; }
+  .hero-stats {
+    flex-direction: column;
+    gap: 1.25rem;
+    align-items: center;
+  }
+  .hero-visual img { max-height: 320px; max-width: 100%; }
+
+  /* Textos não vazam da tela */
+  h1, h2, h3, h4, p {
+    word-break: break-word;
+    overflow-wrap: break-word;
+  }
+
+  /* Botões empilham corretamente */
+  .hero-btns, .cta-btns {
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+  }
+  .btn-primary, .btn-outline {
+    width: 100%;
+    text-align: center;
+    box-sizing: border-box;
+  }
+
+  /* Stats da hero centralizados */
+  .stat-block { text-align: center; }
+
+  /* Seção sobre centralizada */
+  .sobre-content { text-align: center; }
+  .sobre-creds { align-items: flex-start; }
+
+  /* Cards de depoimento com padding menor */
+  .depo-card { padding: 1.25rem; }
+
+  /* FAQ legível */
+  .faq-list { padding: 0 0.5rem; }
 }
 
 .feedback-card img {
